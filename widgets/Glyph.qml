@@ -29,7 +29,7 @@ Item {
         text: root.text
         color: root.color
         font.family: Settings.font
-        font.pixelSize: root.pixelSize
+        font.pixelSize: Settings.px(root.pixelSize)
         font.bold: root.bold
     }
 }

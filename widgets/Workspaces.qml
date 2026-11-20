@@ -49,7 +49,7 @@ Item {
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 text: number
                 font.family: Settings.font
-                font.pixelSize: 13
+                font.pixelSize: Settings.px(13)
                 font.bold: root.base + number === root.active
                 color: root.base + number === root.active ? Settings.primary : Settings.dim
                 opacity: root.base + number === root.active || root.used.indexOf(number) >= 0 ? 1 : 0.5

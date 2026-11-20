@@ -79,13 +79,13 @@ Overlay {
                             text: button.modelData.glyph
                             color: button.index === root.actions.length - 1 ? Settings.error : Settings.primary
                             font.family: Settings.font
-                            font.pixelSize: 30
+                            font.pixelSize: Settings.px(30)
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: button.modelData.label
                             color: Settings.text
-                            font.pixelSize: 13
+                            font.pixelSize: Settings.px(13)
                         }
                     }
 

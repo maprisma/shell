@@ -40,7 +40,7 @@ Item {
             text: e.lead !== "" ? e.lead : e.checked ? "✓" : ""
             color: Settings.primary
             font.family: e.lead !== "" ? Settings.font : ""
-            font.pixelSize: 15
+            font.pixelSize: Settings.px(15)
             anchors.verticalCenter: parent.verticalCenter
         }
         IconImage {
@@ -54,7 +54,7 @@ Item {
             text: e.label.replace(/__/g, "\u0000").replace(/_/g, "").replace(/\u0000/g, "_")
             color: e.active ? e.tint : Settings.dim
             opacity: e.active ? 1 : 0.6
-            font.pixelSize: 14
+            font.pixelSize: Settings.px(14)
             anchors.verticalCenter: parent.verticalCenter
         }
     }
@@ -66,7 +66,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         text: "›"
         color: Settings.dim
-        font.pixelSize: 16
+        font.pixelSize: Settings.px(16)
     }
 
     MouseArea {

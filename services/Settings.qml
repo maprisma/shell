@@ -8,7 +8,7 @@ import "../NotifyModel.js" as N
 
 // The shell's files, all followed live:
 // - bar.json: the bar's layout and background (Maprisma Settings writes it too)
-// - shell.json: idle timeouts, the wallpaper (by hand, or the wallpaper by Maprisma Theme) and
+// - shell.json: the text size (Maprisma Display's "Text size", 9–20 px, 12 = as designed), idle timeouts, the wallpaper (by hand, or the wallpaper by Maprisma Theme) and
 //   the notifications (do not disturb, popup position/timeout/max; Maprisma Notifier and
 //   Manager write it too)
 // - scheme.json (state): the colours Maprisma Theme writes
@@ -32,10 +32,15 @@ Singleton {
     readonly property string wallpaper: shell.wallpaper || ""
     readonly property var idle: shell.idle
     readonly property var notifications: shell.notifications
+    // Every text size is designed for 12 px and scales with shell.json's textSize; the bar grows
+    // with it so bigger text is not cut off.
+    readonly property real textScale: shell.textSize / 12
+    function px(size) { return Math.max(1, Math.round(size * root.textScale)) }
 
     function defaults() {
         return {
             wallpaper: "",
+            textSize: 12,
             idle: {
                 lock: 180,          // seconds idle until the screen locks (0: never)
                 screenOff: 300,     // until the screens turn off
@@ -58,7 +63,7 @@ Singleton {
     property color error: "#fa746f"
 
     readonly property string font: "JetBrainsMono Nerd Font"
-    readonly property int height: 30
+    readonly property int height: Math.max(30, Math.round(30 * textScale))
     readonly property int radius: 12
 
     function save(cfg) {
@@ -148,6 +153,7 @@ Singleton {
             }
             root.shell = {
                 wallpaper: typeof cfg.wallpaper === "string" ? cfg.wallpaper : "",
+                textSize: typeof cfg.textSize === "number" && cfg.textSize >= 9 && cfg.textSize <= 20 ? Math.round(cfg.textSize) : d.textSize,
                 idle: {
                     lock: num(idle.lock, d.idle.lock),
                     screenOff: num(idle.screenOff, d.idle.screenOff),

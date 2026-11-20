@@ -148,14 +148,14 @@ Scope {
                                     width: parent.width - close.width
                                     text: card.n.appName || ""
                                     color: Settings.dim
-                                    font.pixelSize: 12
+                                    font.pixelSize: Settings.px(12)
                                     elide: Text.ElideRight
                                 }
                                 Text {
                                     id: close
                                     text: "✕"
                                     color: closeArea.containsMouse ? Settings.text : Settings.dim
-                                    font.pixelSize: 13
+                                    font.pixelSize: Settings.px(13)
                                     MouseArea {
                                         id: closeArea
                                         anchors.fill: parent
@@ -169,7 +169,7 @@ Scope {
                                 width: parent.width
                                 text: card.n.summary
                                 color: Settings.text
-                                font.pixelSize: 14
+                                font.pixelSize: Settings.px(14)
                                 font.weight: Font.DemiBold
                                 wrapMode: Text.Wrap
                                 maximumLineCount: 2
@@ -181,7 +181,7 @@ Scope {
                                 text: card.n.body
                                 textFormat: Text.StyledText
                                 color: Settings.dim
-                                font.pixelSize: 13
+                                font.pixelSize: Settings.px(13)
                                 wrapMode: Text.Wrap
                                 maximumLineCount: 4
                                 elide: Text.ElideRight
@@ -203,7 +203,7 @@ Scope {
                                             anchors.centerIn: parent
                                             text: parent.modelData.text
                                             color: Settings.primary
-                                            font.pixelSize: 13
+                                            font.pixelSize: Settings.px(13)
                                         }
                                         MouseArea {
                                             id: actArea

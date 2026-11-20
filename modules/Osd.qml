@@ -92,7 +92,7 @@ Scope {
                     : root.muted ? "󰝟" : root.value < 0.34 ? "󰕿" : root.value < 0.67 ? "󰖀" : "󰕾"
                 color: Settings.primary
                 font.family: Settings.font
-                font.pixelSize: 20
+                font.pixelSize: Settings.px(20)
             }
 
             Rectangle {
@@ -124,7 +124,7 @@ Scope {
                 horizontalAlignment: Text.AlignRight
                 text: Math.round(root.value * 100)
                 color: Settings.text
-                font.pixelSize: 13
+                font.pixelSize: Settings.px(13)
             }
         }
     }

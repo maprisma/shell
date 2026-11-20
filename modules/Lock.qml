@@ -87,14 +87,14 @@ Scope {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatTime(clock.date, "HH:mm")
                     color: Settings.text
-                    font.pixelSize: 96
+                    font.pixelSize: Settings.px(96)
                     font.weight: Font.Light
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDate(clock.date, "dddd, d MMMM")
                     color: Settings.dim
-                    font.pixelSize: 20
+                    font.pixelSize: Settings.px(20)
                 }
 
                 Item { width: 1; height: 24 }
@@ -118,7 +118,7 @@ Scope {
                         echoMode: TextInput.Password
                         passwordCharacter: "●"
                         color: Settings.text
-                        font.pixelSize: 16
+                        font.pixelSize: Settings.px(16)
                         focus: true
                         enabled: !root.busy
                         Component.onCompleted: forceActiveFocus()
@@ -137,7 +137,7 @@ Scope {
                         visible: input.text === ""
                         text: root.busy ? "Checking…" : "Password"
                         color: Settings.dim
-                        font.pixelSize: 15
+                        font.pixelSize: Settings.px(15)
                     }
                 }
 
@@ -149,7 +149,7 @@ Scope {
                     visible: root.message !== ""
                     text: root.message
                     color: Settings.error
-                    font.pixelSize: 14
+                    font.pixelSize: Settings.px(14)
                 }
             }
         }

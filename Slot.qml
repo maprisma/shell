@@ -96,7 +96,7 @@ Item {
                 text: slot.tipText
                 color: Settings.text
                 font.family: Settings.font
-                font.pixelSize: 12
+                font.pixelSize: Settings.px(12)
             }
         }
     }

@@ -212,7 +212,7 @@ PanelWindow {
                 text: bar.ghostText
                 color: Settings.text
                 font.family: Settings.font
-                font.pixelSize: 14
+                font.pixelSize: Settings.px(14)
             }
             IconImage {
                 anchors.centerIn: parent
