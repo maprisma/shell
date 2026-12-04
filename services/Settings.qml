@@ -104,6 +104,7 @@ Singleton {
         id: file
         path: root.configPath
         watchChanges: true
+        atomicWrites: true
         printErrors: false
         onFileChanged: reload()
         // A file caught half written (an editor saving) keeps the last good layout.
