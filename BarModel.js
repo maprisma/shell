@@ -207,3 +207,16 @@ function uniqueIds(ids) {
         return id + "#" + n
     })
 }
+
+// GPU usage label for Maprisma LLM Monitor's tray icon while a model is loaded
+// (tooltipDescription is "2.7G", "2.7G!", "2.7G 31%" or "2.7G! 100%").
+// Returns { text, contextFraction } (empty text / -1 when inactive or unrecognised).
+function llmBarState(id, active, tooltipDescription) {
+    if (String(id || "") !== "maprisma-llm-monitor" || !active)
+        return { text: "", contextFraction: -1 }
+    var raw = String(tooltipDescription || "").trim()
+    var m = /^(\d+(?:\.\d+)?G!?)(?:\s+(\d+)%)?$/.exec(raw)
+    if (!m) return { text: "", contextFraction: -1 }
+    var pct = m[2] !== undefined ? Math.max(0, Math.min(100, Number(m[2]))) / 100 : -1
+    return { text: m[1] + (m[2] !== undefined ? " " + m[2] + "%" : ""), contextFraction: pct }
+}

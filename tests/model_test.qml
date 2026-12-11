@@ -159,6 +159,15 @@ Item {
         eq("remove", N.remove([1, 2, 3], 2), [1, 3])
         eq("push does not change its input", (function () { var a = [1, 2]; N.push(a, 3, 1); return a })(), [1, 2])
 
+        // Maprisma LLM Monitor bar label from tray tooltipDescription.
+        eq("llmBarState inactive", M.llmBarState("maprisma-llm-monitor", false, "12.3G 45%"), { text: "", contextFraction: -1 })
+        eq("llmBarState other tray", M.llmBarState("maprisma-hue-lights", true, "12.3G 45%"), { text: "", contextFraction: -1 })
+        eq("llmBarState non-usage text", M.llmBarState("maprisma-llm-monitor", true, "No local model loaded"), { text: "", contextFraction: -1 })
+        eq("llmBarState VRAM only", M.llmBarState("maprisma-llm-monitor", true, "18.4G"), { text: "18.4G", contextFraction: -1 })
+        eq("llmBarState spilled VRAM", M.llmBarState("maprisma-llm-monitor", true, "24.0G!"), { text: "24.0G!", contextFraction: -1 })
+        eq("llmBarState VRAM and context", M.llmBarState("maprisma-llm-monitor", true, "2.7G 31%"), { text: "2.7G 31%", contextFraction: 0.31 })
+        eq("llmBarState spilled and 100%", M.llmBarState("maprisma-llm-monitor", true, "2.7G! 100%"), { text: "2.7G! 100%", contextFraction: 1 })
+
         console.log(passed + " passed, " + failed + " failed")
         Qt.exit(failed ? 1 : 0)
     }
