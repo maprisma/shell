@@ -127,7 +127,6 @@ Helper commands, installed to `~/.local/bin`:
 
 - `maprisma-screenshot [screen|region|freeze]`: to ~/Pictures/Screenshots and the clipboard
 - `maprisma-record [-s] [-r]`: gpu-screen-recorder to ~/Videos/Recordings; again stops it
-- `maprisma-clipboard [-d]`: cliphist history in fuzzel (pick copies, `-d` deletes)
 - `maprisma-emoji [-p]`: emoji picker in fuzzel (clipboard; `-p` also types it)
 
 ## Install

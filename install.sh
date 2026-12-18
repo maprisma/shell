@@ -10,7 +10,7 @@ mkdir -p "$dest.new"
 cp -r shell.qml Bar.qml Slot.qml BarModel.js NotifyModel.js services widgets modules assets "$dest.new/"
 rm -rf "$dest"
 mv "$dest.new" "$dest"
-# Helper commands for the Hyprland keys (screenshot, recording, clipboard, emoji).
+# Helper commands for the Hyprland keys (screenshot, recording, emoji).
 mkdir -p "$HOME/.local/bin"
 install -m 755 bin/maprisma-* "$HOME/.local/bin/"
 cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
